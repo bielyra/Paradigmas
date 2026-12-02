@@ -13,10 +13,6 @@ export function livroEstaDisponivel(livro, emprestimos) {
     return !emprestimos.some((emprestimo) => emprestimo.livro.id === livro.id && emprestimo.estaAtivo());
 }
 
-export function filtrarLivrosDisponiveis(livros, emprestimos) {
-    return Object.freeze(livros.filter((livro) => livroEstaDisponivel(livro, emprestimos)));
-}
-
 export function filtrarEmprestimosAtivos(emprestimos) {
     return Object.freeze(emprestimos.filter((emprestimo) => emprestimo.estaAtivo()));
 }

@@ -2,7 +2,7 @@ import { Livro } from "./Livro.js";
 import { Usuario } from "./Usuario.js";
 import { Emprestimo } from "./Emprestimo.js";
 import { exigirData } from "./validacoes.js";
-import { livroEstaDisponivel, filtrarLivrosDisponiveis } from "../funcional/consultas.js";
+import { livroEstaDisponivel } from "../funcional/consultas.js";
 import { gerarRelatorioMultas } from "../funcional/multas.js";
 import { gerarEstatisticas } from "../funcional/estatisticas.js";
 
@@ -73,10 +73,6 @@ export class Biblioteca {
 
     listarEmprestimos() {
         return Object.freeze([...this.#emprestimos]);
-    }
-
-    listarLivrosDisponiveis() {
-        return filtrarLivrosDisponiveis(this.#livros, this.#emprestimos);
     }
 
     obterRelatorioMultas(dataReferencia) {
