@@ -4,6 +4,7 @@ import { Emprestimo } from "./Emprestimo.js";
 import { exigirData } from "./validacoes.js";
 import { livroEstaDisponivel, filtrarLivrosDisponiveis } from "../funcional/consultas.js";
 import { gerarRelatorioMultas } from "../funcional/multas.js";
+import { gerarEstatisticas } from "../funcional/estatisticas.js";
 
 export class Biblioteca {
     #livros = [];
@@ -81,6 +82,11 @@ export class Biblioteca {
     obterRelatorioMultas(dataReferencia) {
         exigirData(dataReferencia, "data de referência");
         return gerarRelatorioMultas(this.listarEmprestimos(), dataReferencia);
+    }
+
+    obterEstatisticas(dataReferencia) {
+        exigirData(dataReferencia, "data de referência");
+        return gerarEstatisticas(this.listarLivros(), this.listarUsuarios(), this.listarEmprestimos(), dataReferencia);
     }
 
     #buscarPorId(colecao, id, mensagemErro) {

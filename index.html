@@ -9,10 +9,184 @@
 <body>
     <header>
         <h1>Sistema de Biblioteca</h1>
+        <nav>
+            <a href="#secao-livros">Livros</a>
+            <a href="#secao-usuarios">Usuários</a>
+            <a href="#secao-emprestimos">Empréstimos</a>
+            <a href="#secao-relatorio">Relatório de multas</a>
+            <a href="#secao-estatisticas">Estatísticas</a>
+            <a href="#secao-comparacao">Comparação de paradigmas</a>
+        </nav>
+        <label>
+            Data de referência
+            <input type="date" id="data-referencia">
+        </label>
+        <p id="mensagem" role="status"></p>
     </header>
+
     <main>
-        <p id="situacao-carregamento">Carregando módulos...</p>
+        <section id="secao-livros">
+            <h2>Livros</h2>
+            <form id="formulario-livro">
+                <fieldset>
+                    <legend>Cadastrar livro</legend>
+                    <label>Título <input type="text" name="titulo"></label>
+                    <label>Autor <input type="text" name="autor"></label>
+                    <label>Categoria <input type="text" name="categoria"></label>
+                    <button type="submit">Cadastrar livro</button>
+                </fieldset>
+            </form>
+            <label>
+                Filtrar por categoria
+                <select id="filtro-categoria"></select>
+            </label>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Categoria</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-livros"></tbody>
+            </table>
+        </section>
+
+        <section id="secao-usuarios">
+            <h2>Usuários</h2>
+            <form id="formulario-usuario">
+                <fieldset>
+                    <legend>Cadastrar usuário</legend>
+                    <label>Nome <input type="text" name="nome"></label>
+                    <label>Matrícula <input type="text" name="matricula"></label>
+                    <button type="submit">Cadastrar usuário</button>
+                </fieldset>
+            </form>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nome</th>
+                        <th>Matrícula</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-usuarios"></tbody>
+            </table>
+        </section>
+
+        <section id="secao-emprestimos">
+            <h2>Empréstimos</h2>
+            <form id="formulario-emprestimo">
+                <fieldset>
+                    <legend>Registrar empréstimo</legend>
+                    <label>Livro <select id="selecao-livro" name="idLivro"></select></label>
+                    <label>Usuário <select id="selecao-usuario" name="idUsuario"></select></label>
+                    <label>Data do empréstimo <input type="date" name="dataEmprestimo"></label>
+                    <label>Data prevista de devolução <input type="date" name="dataPrevistaDevolucao"></label>
+                    <button type="submit">Registrar empréstimo</button>
+                </fieldset>
+            </form>
+            <form id="formulario-devolucao">
+                <fieldset>
+                    <legend>Registrar devolução</legend>
+                    <label>Empréstimo <select id="selecao-emprestimo-ativo" name="idEmprestimo"></select></label>
+                    <label>Data de devolução <input type="date" name="dataDevolucao"></label>
+                    <button type="submit">Registrar devolução</button>
+                </fieldset>
+            </form>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Livro</th>
+                        <th>Usuário</th>
+                        <th>Empréstimo</th>
+                        <th>Prevista</th>
+                        <th>Devolução</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-emprestimos"></tbody>
+            </table>
+        </section>
+
+        <section id="secao-relatorio">
+            <h2>Relatório de multas</h2>
+            <p id="relatorio-data-referencia"></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Empréstimo</th>
+                        <th>Livro</th>
+                        <th>Usuário</th>
+                        <th>Prevista</th>
+                        <th>Dias de atraso</th>
+                        <th>Multa</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-relatorio"></tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="5">Total</th>
+                        <td id="relatorio-total"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <section id="secao-estatisticas">
+            <h2>Estatísticas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-resumo-estatisticas"></tbody>
+            </table>
+            <h3>Livros por categoria</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Categoria</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-livros-por-categoria"></tbody>
+            </table>
+            <h3>Empréstimos por usuário</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Usuário</th>
+                        <th>Matrícula</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-emprestimos-por-usuario"></tbody>
+            </table>
+        </section>
+
+        <section id="secao-comparacao">
+            <h2>Comparação de paradigmas</h2>
+            <p>O relatório de multas é gerado de duas formas, com a mesma data de referência, e os resultados são comparados.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Imperativa</th>
+                        <th>Funcional</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-comparacao"></tbody>
+            </table>
+            <p id="resultado-comparacao"></p>
+        </section>
     </main>
+
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
