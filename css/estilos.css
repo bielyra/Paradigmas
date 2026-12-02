@@ -1,6 +1,6 @@
 body {
     margin: 0;
-    padding: 24px;
+    padding: 0 24px 24px;
     font-family: system-ui, sans-serif;
     color: #1f2933;
     background-color: #f5f7fa;
@@ -12,20 +12,62 @@ section {
     margin: 0 auto 32px;
 }
 
-section {
-    overflow-x: auto;
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "titulo data"
+        "menu menu"
+        "mensagem mensagem";
+    align-items: center;
+    gap: 8px 24px;
+    padding: 12px 0;
+    background-color: #f5f7fa;
+    border-bottom: 1px solid;
+}
+
+h1 {
+    grid-area: titulo;
+    margin: 0;
+    font-size: 1.5em;
+}
+
+header label {
+    grid-area: data;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
 }
 
 nav {
+    grid-area: menu;
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
-    margin-bottom: 16px;
 }
 
 #mensagem {
+    grid-area: mensagem;
     min-height: 1.5em;
+    margin: 0;
     font-weight: bold;
+}
+
+#mensagem[data-tipo="sucesso"] {
+    color: #1a7f37;
+}
+
+#mensagem[data-tipo="erro"] {
+    color: #b42318;
+}
+
+section {
+    overflow-x: auto;
+    scroll-margin-top: 130px;
 }
 
 form {
@@ -57,4 +99,17 @@ td {
     padding: 6px 8px;
     border: 1px solid;
     text-align: left;
+}
+
+thead,
+tfoot {
+    background-color: #e4e7eb;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+tbody tr:hover {
+    background-color: #dde7f3;
 }

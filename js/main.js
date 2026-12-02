@@ -87,6 +87,12 @@ function registrarFormulario(idFormulario, acao) {
     });
 }
 
+function registrarRolagemSuave() {
+    for (const link of document.querySelectorAll("nav a[href^='#']")) {
+        link.addEventListener("click", aoNavegarParaSecao);
+    }
+}
+
 function aoCadastrarLivro({ titulo, autor, categoria }) {
     const livro = biblioteca.cadastrarLivro(titulo, autor, categoria);
     return `Livro "${livro.titulo}" cadastrado com id ${livro.id}.`;
@@ -120,6 +126,12 @@ function aoFiltrarCategoria() {
     executarAcao();
 }
 
+function aoNavegarParaSecao(evento) {
+    evento.preventDefault();
+    const secao = document.querySelector(evento.currentTarget.getAttribute("href"));
+    secao.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function iniciar() {
     const dataDeHoje = obterDataDeHoje();
     carregarDadosIniciais(biblioteca);
@@ -133,6 +145,7 @@ function iniciar() {
     registrarFormulario("formulario-devolucao", aoRegistrarDevolucao);
     campoDataReferencia.addEventListener("change", aoAlterarDataReferencia);
     filtroCategoria.addEventListener("change", aoFiltrarCategoria);
+    registrarRolagemSuave();
 
     atualizarTela();
 }

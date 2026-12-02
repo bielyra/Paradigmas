@@ -168,10 +168,14 @@ export function renderizarComparacao(relatorioImperativo, relatorioFuncional, eq
 }
 
 export function exibirMensagem(texto, tipo) {
+    const mensagem = document.getElementById("mensagem");
     const prefixo = tipo === "erro" ? "Erro" : "Sucesso";
-    document.getElementById("mensagem").textContent = `${prefixo}: ${texto}`;
+    mensagem.textContent = `${prefixo}: ${texto}`;
+    mensagem.dataset.tipo = tipo;
 }
 
 export function limparMensagem() {
-    document.getElementById("mensagem").textContent = "";
+    const mensagem = document.getElementById("mensagem");
+    mensagem.textContent = "";
+    delete mensagem.dataset.tipo;
 }
